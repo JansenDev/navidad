@@ -150,11 +150,6 @@ function dibujarQR(texto: string): void {
   )
 }
 
-function textoParaEnviar(link: string): string {
-  const { nombre } = resolverDestinatario(para.value)
-  return `${nombre ? `¡${nombre}, tienes una tarjeta de Navidad! 🎄` : '¡Tienes una tarjeta de Navidad! 🎄'} Ábrela aquí: ${link}`
-}
-
 let relojPrevia = 0
 let linkActual = ''
 
@@ -165,7 +160,8 @@ function actualizar(): void {
   linkActual = link
   campoLink.value = link
   ver.href = link
-  whatsapp.href = `https://wa.me/?text=${encodeURIComponent(textoParaEnviar(link))}`
+  // Solo el link, sin texto delante: un «ábrela aquí» en WhatsApp parece un mensaje sospechoso.
+  whatsapp.href = `https://wa.me/?text=${encodeURIComponent(link)}`
   contador.textContent = mensaje.value ? `${Array.from(mensaje.value).length}/${LIMITE_MENSAJE}` : ''
   dibujarQR(link)
   telefono.placeholder = selectorPais.pais.iso === 'PE' ? '987 654 321' : 'Número de celular'
@@ -223,7 +219,7 @@ porId('copiar').addEventListener('click', async () => {
 if (typeof navigator.share === 'function') {
   compartir.hidden = false
   compartir.addEventListener('click', () => {
-    navigator.share({ title: 'Tarjeta de Navidad', text: textoParaEnviar('').replace(/ Ábrela aquí: $/, ''), url: linkActual }).catch(() => {})
+    navigator.share({ url: linkActual }).catch(() => {})
   })
 }
 
