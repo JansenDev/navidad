@@ -3,11 +3,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: max(16px, env(safe-area-inset-top)) 12px calc(110px + env(safe-area-inset-bottom));
-}
-
-.previa body {
-  padding-bottom: 70px;
+  /* Mismo margen arriba y abajo: si la tarjeta cabe en la pantalla, la página no se desplaza. */
+  padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
 }
 
 /* ---------- Sobre ---------- */
@@ -809,7 +806,8 @@ body {
 }
 
 .crear-enlace {
-  position: fixed;
+  /* En la esquina de la página (no de la pantalla): sube con ella si hay que desplazarse. */
+  position: absolute;
   top: max(12px, env(safe-area-inset-top));
   right: max(12px, env(safe-area-inset-right));
   z-index: 4;
