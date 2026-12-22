@@ -1,0 +1,22 @@
+{
+  "name": "navidad",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Tarjeta de Navidad animada con nieve, villancicos y un mensaje distinto según el link (?para=Mama).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/dancing-script": "^5.3.1",
+    "uqr": "^0.1.3"
+  }
+}

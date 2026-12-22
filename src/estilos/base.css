@@ -1,0 +1,371 @@
+/* ---------- Temas ---------- */
+:root,
+:root[data-tema='clasico'] {
+  --cielo-1: #06112a;
+  --cielo-2: #12315a;
+  --cielo-3: #2a5784;
+  --papel: #fffaf1;
+  --papel-2: #f5ead6;
+  --tinta: #2b211b;
+  --tinta-suave: #76624f;
+  --acento: #b3202a;
+  --acento-2: #1f6b45;
+  --oro: #c99a2e;
+  --borde: rgba(179, 32, 42, 0.28);
+  --caja: rgba(179, 32, 42, 0.07);
+  --titulo: #b3202a;
+  --tarjeta-fondo: linear-gradient(180deg, #fffdf8, #fbf2e2);
+  --tarjeta-sombra: 0 30px 80px rgba(0, 0, 0, 0.5), 0 2px 0 rgba(255, 255, 255, 0.6) inset;
+  --arbol-claro: #43ab6f;
+  --arbol: #24804f;
+  --arbol-oscuro: #135533;
+  --tronco: #6b4226;
+  --estrella: #ffd24a;
+  --nieve-arbol: #ffffff;
+  --luz-0: #ff4b4b;
+  --luz-1: #ffd23f;
+  --luz-2: #4dc3ff;
+  --luz-3: #7dff8a;
+  --luz-4: #ff7ad9;
+  --adorno-0: #d62839;
+  --adorno-1: #f2b705;
+  --adorno-2: #2e86de;
+  --adorno-3: #8e44ad;
+  --adorno-4: #e8e8f0;
+  --suelo-1: #ffffff;
+  --suelo-2: #d6e4f5;
+  --sobre: #c8333b;
+  --sobre-2: #a3242c;
+  --sobre-3: #b72c34;
+  --sobre-papel: #fffaf1;
+  --sello: #d9a93a;
+  --regalo: #c8333b;
+  --regalo-cinta: #f2c94c;
+  --boton-activo: #b3202a;
+  --acento-tinta: #ffffff;
+  --sobre-tinta: #fff8ec;
+  --carta-tinta: #b3202a;
+  --nota-fondo: #fffaf1;
+  color-scheme: light;
+}
+
+:root[data-tema='aurora'] {
+  --cielo-1: #020613;
+  --cielo-2: #061d33;
+  --cielo-3: #0b3d4d;
+  --papel: rgba(9, 22, 40, 0.62);
+  --tinta: #e8f6ff;
+  --tinta-suave: #9fc3d6;
+  --acento: #6ff3c9;
+  --acento-2: #9bc1ff;
+  --oro: #f6e7a6;
+  --borde: rgba(111, 243, 201, 0.28);
+  --caja: rgba(111, 243, 201, 0.08);
+  --titulo: #b9fbe6;
+  --tarjeta-fondo: linear-gradient(180deg, rgba(10, 30, 52, 0.66), rgba(6, 18, 34, 0.72));
+  --tarjeta-sombra: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(111, 243, 201, 0.18) inset;
+  --arbol-claro: #2bb596;
+  --arbol: #15806d;
+  --arbol-oscuro: #0b4f47;
+  --tronco: #4a3a33;
+  --estrella: #f6f1c4;
+  --luz-0: #7ff9ff;
+  --luz-1: #ffffff;
+  --luz-2: #b28cff;
+  --luz-3: #6ff3c9;
+  --luz-4: #ff9be8;
+  --adorno-0: #6ff3c9;
+  --adorno-1: #9bc1ff;
+  --adorno-2: #c79bff;
+  --adorno-3: #f6f1c4;
+  --adorno-4: #ff9be8;
+  --suelo-1: #f4fbff;
+  --suelo-2: #b7d3ea;
+  --sobre: #24486d;
+  --sobre-2: #163250;
+  --sobre-3: #1d3d5f;
+  --sobre-papel: #f2fbff;
+  --sello: #6ff3c9;
+  --regalo: #3c6fd1;
+  --regalo-cinta: #6ff3c9;
+  --boton-activo: #6ff3c9;
+  --acento-tinta: #04121f;
+  --sobre-tinta: #eaf7ff;
+  --carta-tinta: #127a68;
+  --nota-fondo: #0c2036;
+  color-scheme: dark;
+}
+
+:root[data-tema='dorado'] {
+  --cielo-1: #0b0805;
+  --cielo-2: #1b140b;
+  --cielo-3: #34250f;
+  --papel: #17120b;
+  --tinta: #f4e8cc;
+  --tinta-suave: #c2ab7c;
+  --acento: #e9c46a;
+  --acento-2: #d7a94b;
+  --oro: #e9c46a;
+  --borde: rgba(233, 196, 106, 0.4);
+  --caja: rgba(233, 196, 106, 0.08);
+  --titulo: #f2d38a;
+  --tarjeta-fondo: linear-gradient(180deg, #1c160d, #120e08);
+  --tarjeta-sombra: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(233, 196, 106, 0.35) inset;
+  --arbol-claro: #2f7556;
+  --arbol: #1d5640;
+  --arbol-oscuro: #0f2f23;
+  --tronco: #5a3d22;
+  --estrella: #ffd98a;
+  --luz-0: #ffd98a;
+  --luz-1: #fff1c9;
+  --luz-2: #ffb347;
+  --luz-3: #ffe9a8;
+  --luz-4: #ffcf70;
+  --adorno-0: #e9c46a;
+  --adorno-1: #b8893b;
+  --adorno-2: #f4e8cc;
+  --adorno-3: #a3242c;
+  --adorno-4: #d7a94b;
+  --suelo-1: #fffaf0;
+  --suelo-2: #e6d8bd;
+  --sobre: #2a2015;
+  --sobre-2: #1c150d;
+  --sobre-3: #241b11;
+  --sobre-papel: #fbf3df;
+  --sello: #e9c46a;
+  --regalo: #7a1c22;
+  --regalo-cinta: #e9c46a;
+  --boton-activo: #e9c46a;
+  --acento-tinta: #1a1309;
+  --sobre-tinta: #e9c46a;
+  --carta-tinta: #9a6f22;
+  --nota-fondo: #1c160d;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--tinta);
+  background: var(--cielo-1);
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.letra-mano {
+  font-family: 'Dancing Script', 'Brush Script MT', cursive;
+}
+
+/* ---------- Cielo ---------- */
+.cielo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 50% 110%, var(--cielo-3) 0%, transparent 60%),
+    linear-gradient(180deg, var(--cielo-1) 0%, var(--cielo-2) 70%, var(--cielo-3) 100%);
+}
+
+.estrellas span {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.8;
+  animation: titilar 4s ease-in-out infinite;
+}
+
+@keyframes titilar {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.luna {
+  position: absolute;
+  top: max(6vh, 36px);
+  right: 9vw;
+  width: clamp(46px, 8vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fffdf0 0%, #f4ecc8 55%, #e1d59f 100%);
+  box-shadow:
+    0 0 40px 8px rgba(255, 246, 205, 0.35),
+    0 0 120px 30px rgba(255, 246, 205, 0.12);
+}
+
+:root[data-tema='aurora'] .luna {
+  display: none;
+}
+
+:root[data-tema='dorado'] .luna {
+  background: radial-gradient(circle at 38% 35%, #fff4d6 0%, #f0d48f 60%, #d4ae5a 100%);
+  box-shadow: 0 0 50px 10px rgba(240, 200, 110, 0.35);
+}
+
+.aurora {
+  display: none;
+  position: absolute;
+  inset: -10% -20% 30%;
+  filter: blur(40px);
+  opacity: 0.75;
+}
+
+:root[data-tema='aurora'] .aurora {
+  display: block;
+}
+
+.aurora span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: aurora 16s ease-in-out infinite alternate;
+}
+
+.aurora span:nth-child(1) {
+  background: radial-gradient(40% 25% at 30% 40%, rgba(60, 255, 180, 0.55), transparent 70%);
+}
+
+.aurora span:nth-child(2) {
+  background: radial-gradient(35% 22% at 65% 30%, rgba(90, 160, 255, 0.5), transparent 70%);
+  animation-duration: 21s;
+  animation-delay: -6s;
+}
+
+.aurora span:nth-child(3) {
+  background: radial-gradient(30% 18% at 50% 55%, rgba(190, 110, 255, 0.4), transparent 70%);
+  animation-duration: 26s;
+  animation-delay: -12s;
+}
+
+@keyframes aurora {
+  0% {
+    transform: translateX(-8%) skewX(-10deg) scaleY(0.9);
+  }
+  100% {
+    transform: translateX(8%) skewX(10deg) scaleY(1.2);
+  }
+}
+
+/* ---------- Capas de nieve y efectos ---------- */
+.capa-nieve,
+.capa-efectos {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.capa-nieve {
+  z-index: 1;
+}
+
+.capa-nieve.frente {
+  z-index: 3;
+}
+
+.capa-efectos {
+  z-index: 4;
+}
+
+/* ---------- Aviso ---------- */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  z-index: 8;
+  max-width: min(90vw, 420px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(12, 18, 32, 0.88);
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, 140%);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    opacity 0.35s;
+  pointer-events: none;
+}
+
+.aviso.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.sin-js {
+  position: relative;
+  z-index: 9;
+  margin: 40vh auto 0;
+  max-width: 320px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: #222;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+}

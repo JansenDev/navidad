@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es" data-tema="clasico">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Crea tu tarjeta de Navidad</title>
+    <meta name="description" content="Crea una tarjeta de Navidad animada con nieve, villancicos y tu mensaje, y envíala por WhatsApp o con un QR." />
+    <meta name="theme-color" content="#0b1d3a" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Crea tu tarjeta de Navidad 🎄" />
+    <meta property="og:description" content="Nieve, villancicos y tu mensaje en una tarjeta animada. Gratis y sin registrarte." />
+    <meta property="og:image" content="https://jansendev.github.io/navidad/og.png" />
+    <meta property="og:url" content="https://jansendev.github.io/navidad/crear.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="cielo" aria-hidden="true">
+      <div class="estrellas" id="estrellas"></div>
+      <div class="luna"></div>
+    </div>
+    <canvas class="capa-nieve" id="nieve-fondo" aria-hidden="true"></canvas>
+
+    <main class="creador">
+      <header class="creador-cabecera">
+        <h1>Crea tu tarjeta de Navidad</h1>
+        <p>Escribe a quién va, elige el estilo y la música, y envíala por WhatsApp o con un QR.</p>
+      </header>
+
+      <form class="panel formulario" id="formulario" autocomplete="off">
+        <div class="campo-doble">
+          <label class="campo">
+            <span>Para</span>
+            <input id="para" name="para" maxlength="40" list="nombres" placeholder="Mamá, Abuela, Carlos…" />
+          </label>
+          <label class="campo">
+            <span>De</span>
+            <input id="de" name="de" maxlength="40" placeholder="Tu nombre" />
+          </label>
+        </div>
+        <datalist id="nombres"></datalist>
+
+        <label class="campo">
+          <span>Mensaje <small id="contador"></small></span>
+          <textarea id="mensaje" name="mensaje" rows="6" maxlength="600"></textarea>
+          <small class="ayuda">Si lo dejas vacío, va el mensaje de ejemplo según a quién va la tarjeta.
+            <button type="button" class="enlace" id="usar-sugerido">Escribir sobre el ejemplo</button></small>
+        </label>
+
+        <label class="campo">
+          <span>Sorpresa del regalo</span>
+          <input id="sorpresa" name="sorpresa" maxlength="160" />
+          <small class="ayuda">Aparece al tocar el regalo bajo el árbol.</small>
+        </label>
+
+        <fieldset class="campo">
+          <legend>Estilo</legend>
+          <div class="temas">
+            <label class="tema"><input type="radio" name="tema" value="clasico" checked /><span class="muestra muestra-clasico"></span>Clásico</label>
+            <label class="tema"><input type="radio" name="tema" value="aurora" /><span class="muestra muestra-aurora"></span>Aurora</label>
+            <label class="tema"><input type="radio" name="tema" value="dorado" /><span class="muestra muestra-dorado"></span>Dorado</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="campo">
+          <legend>Villancico</legend>
+          <div class="canciones" id="canciones"></div>
+        </fieldset>
+
+        <label class="campo">
+          <span>Tu WhatsApp <small>(opcional)</small></span>
+          <input id="telefono" name="telefono" type="tel" inputmode="tel" maxlength="20" placeholder="Con código de país, ej. 51 987 654 321" />
+          <small class="ayuda">Así el botón «Responder» de la tarjeta te escribe directo a ti.</small>
+        </label>
+      </form>
+
+      <section class="panel resultado" aria-labelledby="titulo-resultado">
+        <h2 id="titulo-resultado">Tu tarjeta</h2>
+        <div class="link">
+          <input id="link" readonly aria-label="Link de la tarjeta" />
+          <button type="button" class="boton" id="copiar">Copiar</button>
+        </div>
+        <div class="acciones">
+          <a class="boton boton-whatsapp" id="whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+          <button type="button" class="boton" id="compartir" hidden>Compartir</button>
+          <a class="boton" id="ver" target="_blank" rel="noopener">Abrir tarjeta</a>
+        </div>
+        <div class="qr">
+          <canvas id="qr" width="240" height="240" aria-label="Código QR de la tarjeta" role="img"></canvas>
+          <div>
+            <p>Escanéalo con la cámara del celular, o descárgalo para imprimirlo con el regalo.</p>
+            <button type="button" class="boton" id="descargar-qr">Descargar QR</button>
+          </div>
+        </div>
+        <h3>Vista previa</h3>
+        <div class="marco-previa">
+          <iframe id="previa" title="Vista previa de la tarjeta" loading="lazy"></iframe>
+        </div>
+      </section>
+    </main>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/crear.ts"></script>
+  </body>
+</html>

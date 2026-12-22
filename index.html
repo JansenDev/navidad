@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es" data-tema="clasico">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Una tarjeta de Navidad para ti</title>
+    <meta name="description" content="Abre tu tarjeta de Navidad: tiene nieve, villancicos y un mensaje especial para ti." />
+    <meta name="theme-color" content="#0b1d3a" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tienes una tarjeta de Navidad 🎄" />
+    <meta property="og:description" content="Ábrela: tiene nieve, música y un mensaje solo para ti." />
+    <meta property="og:image" content="https://jansendev.github.io/navidad/og.png" />
+    <meta property="og:url" content="https://jansendev.github.io/navidad/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // El tema se aplica antes de pintar, para que no parpadee el clásico.
+      try {
+        var tema = new URLSearchParams(location.search).get('tema')
+        if (tema === 'aurora' || tema === 'dorado') document.documentElement.dataset.tema = tema
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="cielo" aria-hidden="true">
+      <div class="aurora"><span></span><span></span><span></span></div>
+      <div class="estrellas" id="estrellas"></div>
+      <div class="luna"></div>
+    </div>
+    <canvas class="capa-nieve" id="nieve-fondo" aria-hidden="true"></canvas>
+
+    <div class="portada" id="portada">
+      <button class="sobre" id="sobre" type="button" aria-label="Abrir la tarjeta">
+        <span class="sobre-fondo"></span>
+        <span class="sobre-carta"><span class="sobre-carta-texto" id="sobre-carta-texto">¡Feliz Navidad!</span></span>
+        <span class="sobre-bolsillo">
+          <span class="sobre-para">Para: <strong id="sobre-para">ti</strong></span>
+          <span class="sobre-de" id="sobre-de" hidden></span>
+        </span>
+        <span class="sobre-solapa"></span>
+        <span class="sobre-sello" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2M3.6 10.4l2.6-.9.6-2.7M20.4 13.6l-2.6.9-.6 2.7M3.6 13.6l2.6.9.6 2.7M20.4 10.4l-2.6-.9-.6-2.7" /></svg>
+        </span>
+      </button>
+      <p class="portada-pista">Toca el sobre para abrirlo</p>
+    </div>
+
+    <main class="tarjeta" id="tarjeta" hidden>
+      <div class="tarjeta-escena">
+        <div class="arbol" id="arbol"></div>
+        <button class="regalo" id="regalo" type="button" aria-label="Abrir el regalo">
+          <span class="regalo-caja"></span>
+          <span class="regalo-tapa"><span class="regalo-lazo"></span></span>
+        </button>
+      </div>
+      <div class="tarjeta-texto">
+        <h1 class="saludo" id="saludo">¡Feliz Navidad!</h1>
+        <p class="mensaje" id="mensaje"></p>
+        <p class="firma" id="firma" hidden></p>
+        <div class="cuenta" id="cuenta" aria-live="off"></div>
+      </div>
+      <nav class="barra" aria-label="Opciones de la tarjeta">
+        <button type="button" id="btn-musica" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icono-nota" d="M9 18V5l11-2v13" /><circle class="icono-nota" cx="6" cy="18" r="3" /><circle class="icono-nota" cx="17" cy="16" r="3" />
+            <path class="icono-tachado" d="M3 3l18 18" />
+          </svg>
+          <span>Música</span>
+        </button>
+        <button type="button" id="btn-cancion">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l10 8-10 8V4zM19 5v14" /></svg>
+          <span>Canción</span>
+        </button>
+        <button type="button" id="btn-agitar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2" /></svg>
+          <span>Agitar</span>
+        </button>
+        <button type="button" id="btn-fuegos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" /></svg>
+          <span>Fuegos</span>
+        </button>
+        <a id="btn-responder" href="https://wa.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 20.5l1.5-5.3A8.5 8.5 0 1 1 21 11.5z" /></svg>
+          <span>Responder</span>
+        </a>
+      </nav>
+    </main>
+
+    <a class="crear-enlace" id="crear-enlace" href="./crear.html" hidden>✨ Crea tu propia tarjeta</a>
+
+    <canvas class="capa-nieve frente" id="nieve-frente" aria-hidden="true"></canvas>
+    <canvas class="capa-efectos" id="efectos" aria-hidden="true"></canvas>
+    <div class="cuenta-final" id="cuenta-final" aria-hidden="true" hidden></div>
+
+    <dialog class="nota" id="nota" aria-labelledby="nota-titulo">
+      <form method="dialog">
+        <p class="nota-titulo" id="nota-titulo">🎁 Tu sorpresa</p>
+        <img class="nota-foto" id="nota-foto" alt="" hidden />
+        <p class="nota-texto" id="nota-texto"></p>
+        <button class="nota-cerrar" type="submit">Cerrar</button>
+      </form>
+    </dialog>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+    <noscript><p class="sin-js">Para abrir esta tarjeta activa JavaScript en tu navegador.</p></noscript>
+    <script type="module" src="/src/tarjeta.ts"></script>
+  </body>
+</html>
