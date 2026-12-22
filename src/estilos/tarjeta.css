@@ -468,7 +468,10 @@ body {
   border: 0;
   background: none;
   transform-origin: 50% 100%;
-  animation: menear 4.5s ease-in-out 3s infinite;
+}
+
+.regalo.llama {
+  animation: llamar 2.6s ease-in-out 1.2s infinite;
 }
 
 .regalo > span {
@@ -542,23 +545,30 @@ body {
   transform: translateY(-34px) rotate(-20deg);
 }
 
-@keyframes menear {
+/* Saltito y meneo cada 2,6 s: «¡ábreme!». */
+@keyframes llamar {
   0%,
-  78%,
+  55%,
   100% {
     transform: none;
   }
-  82% {
+  62% {
+    transform: translateY(-16%) rotate(-8deg) scale(1.06);
+  }
+  69% {
+    transform: translateY(0) rotate(8deg);
+  }
+  75% {
     transform: rotate(-7deg);
   }
-  86% {
-    transform: rotate(6deg);
+  81% {
+    transform: rotate(5deg);
   }
-  90% {
-    transform: rotate(-4deg);
+  87% {
+    transform: rotate(-3deg);
   }
-  94% {
-    transform: rotate(2deg);
+  93% {
+    transform: rotate(1deg);
   }
 }
 
@@ -747,82 +757,48 @@ body {
   }
 }
 
-/* ---------- Botones ---------- */
+/* ---------- Responder ---------- */
 .barra {
   display: flex;
-  justify-content: space-around;
-  gap: 2px;
+  justify-content: center;
   margin: 18px -6px 0;
-  padding-top: 10px;
+  padding: 14px 0 8px;
   border-top: 1px solid var(--borde);
 }
 
-.barra button,
 .barra a {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  gap: 3px;
-  min-width: 58px;
-  padding: 8px 4px 6px;
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: var(--tinta-suave);
-  font-size: 0.72rem;
-  font-weight: 600;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--borde);
+  border-radius: 999px;
+  background: var(--caja);
+  color: var(--acento);
+  font-size: 0.92rem;
+  font-weight: 700;
   text-decoration: none;
   transition:
     background 0.2s,
-    color 0.2s,
     transform 0.15s;
 }
 
-.barra button:hover,
 .barra a:hover {
-  background: var(--caja);
-  color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 14%, transparent);
 }
 
-.barra button:active,
 .barra a:active {
-  transform: scale(0.93);
+  transform: scale(0.95);
 }
 
 .barra svg {
-  width: 23px;
-  height: 23px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-#btn-musica[aria-pressed='true'] {
-  color: var(--boton-activo);
-}
-
-#btn-musica[aria-pressed='true'] svg {
-  animation: bailar 1.4s ease-in-out infinite;
-}
-
-#btn-musica .icono-tachado {
-  display: none;
-}
-
-#btn-musica[aria-pressed='false'] .icono-tachado {
-  display: inline;
-}
-
-@keyframes bailar {
-  0%,
-  100% {
-    transform: rotate(-6deg);
-  }
-  50% {
-    transform: rotate(6deg) translateY(-1px);
-  }
 }
 
 .crear-enlace {

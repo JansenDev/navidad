@@ -22,14 +22,14 @@ Se cambian o agregan en `src/lib/destinatarios.ts`.
 
 ## Qué tiene
 
-- Sobre con el nombre que se abre al tocarlo (ese toque también enciende la música: los navegadores no dejan sonar audio sin uno).
-- Nieve que se junta en el suelo, se mueve con el viento y con la inclinación del celular. «Agitar» (o sacudir el teléfono) la levanta como en una bola de nieve.
-- Cuatro villancicos de dominio público tocados por el navegador como caja de música (sin archivos de audio).
+- Sobre con el nombre que se abre al tocarlo (ese toque también enciende la música: los navegadores no dejan sonar audio sin uno), seguido de unos segundos de fuegos artificiales.
+- Nieve que se junta en el suelo y se mueve con el viento (en Android, también con la inclinación del celular).
+- Cuatro villancicos de dominio público tocados por el navegador como caja de música (sin archivos de audio). El villancico se elige en el link; la tarjeta no tiene botones de música para no distraer del mensaje.
 - Árbol que se enciende luz por luz; tocarlo cuelga adornos con campanita; la estrella gira.
-- Regalo bajo el árbol con una sorpresa («Vale por…»).
+- Regalo bajo el árbol con una sorpresa («Vale por…»): se menea cada pocos segundos hasta que lo abren.
 - Mensaje que se escribe letra por letra.
 - Cuenta regresiva a Navidad; el 25 dice «¡Hoy es Navidad!»; del 26 al 31 cambia a «¡Feliz Año Nuevo!» con cuenta al 1 de enero y, a medianoche, fuegos artificiales.
-- Botón «Responder» que abre WhatsApp con un agradecimiento ya escrito.
+- Un solo botón, «Responder por WhatsApp», con un agradecimiento ya escrito.
 - Creador de tarjetas con vista previa, QR descargable y envío por WhatsApp.
 
 El mensaje del creador va dentro del link en `c=` para que no se lea en la vista previa del chat. No está cifrado: quien tenga el link puede leerlo.

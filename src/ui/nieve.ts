@@ -6,10 +6,6 @@ interface Copo {
   fase: number
   ondula: number
   alfa: number
-  impulsoX: number
-  impulsoY: number
-  /** Copos levantados al agitar: desaparecen al volver al suelo. */
-  temporal: boolean
 }
 
 export interface OpcionesNieve {
@@ -19,7 +15,6 @@ export interface OpcionesNieve {
 }
 
 const COLUMNA = 6
-const MAX_TEMPORALES = 320
 
 /** Copo suave pre-dibujado: pintar imágenes es mucho más rápido que dibujar círculos con degradado. */
 function sprite(difuso: boolean): HTMLCanvasElement {
@@ -87,35 +82,6 @@ export class Nieve {
     if (a && b) this.colorSuelo = [a, b]
   }
 
-  /** Como una bola de nieve: la nieve del suelo se levanta y vuelve a caer. */
-  agitar(fuerza = 1): void {
-    const temporales = () => this.copos.reduce((n, c) => n + (c.temporal ? 1 : 0), 0)
-    let disponibles = MAX_TEMPORALES - temporales()
-    const subida = this.alto * 1.6
-    if (this.opciones.suelo) {
-      for (let j = 0; j < this.suelo.length; j += 2) {
-        const quitar = Math.max(0, this.suelo[j] - 6) * 0.65 * fuerza
-        this.suelo[j] -= quitar
-        if (j + 1 < this.suelo.length) this.suelo[j + 1] = Math.max(4, this.suelo[j + 1] - quitar)
-        const cuantos = Math.min(3, Math.round(quitar / 5))
-        for (let k = 0; k < cuantos && disponibles > 0; k++, disponibles--) {
-          const copo = this.nuevoCopo(false)
-          copo.x = j * COLUMNA + Math.random() * COLUMNA * 2
-          copo.y = this.alto - this.suelo[j]
-          copo.temporal = true
-          copo.impulsoY = (0.25 + Math.random() * 0.55) * subida * fuerza
-          copo.impulsoX = (Math.random() - 0.5) * 320
-          this.copos.push(copo)
-        }
-      }
-    }
-    for (const copo of [...this.copos, ...this.frente]) {
-      if (copo.temporal) continue
-      copo.impulsoY += (0.08 + Math.random() * 0.3) * subida * fuerza
-      copo.impulsoX += (Math.random() - 0.5) * 300
-    }
-  }
-
   private medir(): void {
     this.dpr = Math.min(window.devicePixelRatio || 1, 2)
     const ancho = window.innerWidth
@@ -139,10 +105,8 @@ export class Nieve {
 
     const factor = this.opciones.reducido ? 0.35 : 1
     const cantidad = Math.round(Math.max(60, Math.min(230, (ancho * alto) / 8000)) * factor)
-    const permanentes = this.copos.filter((c) => !c.temporal)
-    while (permanentes.length < cantidad) permanentes.push(this.nuevoCopo(false))
-    permanentes.length = cantidad
-    this.copos = [...permanentes, ...this.copos.filter((c) => c.temporal)]
+    while (this.copos.length < cantidad) this.copos.push(this.nuevoCopo(false))
+    this.copos.length = cantidad
 
     const cantidadFrente = this.lienzoFrente && !this.opciones.reducido ? Math.round(cantidad / 10) : 0
     while (this.frente.length < cantidadFrente) this.frente.push(this.nuevoCopoFrente(false))
@@ -159,9 +123,6 @@ export class Nieve {
       fase: Math.random() * Math.PI * 2,
       ondula: 0.5 + Math.random() * 1.3,
       alfa: 0.5 + Math.random() * 0.5,
-      impulsoX: 0,
-      impulsoY: 0,
-      temporal: false,
     }
   }
 
@@ -181,17 +142,14 @@ export class Nieve {
     const objetivo = 16 * Math.sin(this.t * 0.11) + 9 * Math.sin(this.t * 0.31 + 1.3) + this.inclinacion * 90 + this.raton * 40
     this.viento += (objetivo - this.viento) * Math.min(1, dt * 1.5)
     const velocidad = this.opciones.reducido ? 0.5 : 1
-    const freno = Math.exp(-dt * 1.6)
 
     const ctx = this.ctx
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
     ctx.clearRect(0, 0, this.ancho, this.alto)
-    let quitar = false
     for (const copo of this.copos) {
-      if (this.mover(copo, dt, velocidad, freno, true)) quitar = true
+      this.mover(copo, dt, velocidad, true)
       this.pintar(ctx, copo, this.copoNitido, 2.2)
     }
-    if (quitar) this.copos = this.copos.filter((c) => c.y > -1e8)
     if (this.opciones.suelo) {
       this.asentar()
       this.pintarSuelo()
@@ -203,7 +161,7 @@ export class Nieve {
       frente.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
       frente.clearRect(0, 0, this.ancho, this.alto)
       for (const copo of this.frente) {
-        this.mover(copo, dt, velocidad, freno, false)
+        this.mover(copo, dt, velocidad, false)
         this.pintar(frente, copo, this.copoDifuso, 2.6)
       }
       frente.globalAlpha = 1
@@ -211,27 +169,18 @@ export class Nieve {
     requestAnimationFrame(this.cuadro)
   }
 
-  /** Mueve un copo; devuelve true si hay que quitarlo (copo temporal que tocó el suelo). */
-  private mover(copo: Copo, dt: number, velocidad: number, freno: number, conSuelo: boolean): boolean {
+  /** Mueve un copo con el viento; al tocar el suelo suma nieve y vuelve a caer desde arriba. */
+  private mover(copo: Copo, dt: number, velocidad: number, conSuelo: boolean): void {
     const deriva = this.viento * (0.4 + copo.r / 5) + Math.sin(this.t * copo.ondula + copo.fase) * 10
-    copo.x += (deriva * velocidad + copo.impulsoX) * dt
-    const vertical = copo.vy * velocidad - copo.impulsoY
-    copo.y += vertical * dt
-    copo.impulsoX *= freno
-    copo.impulsoY *= freno
+    copo.x += deriva * velocidad * dt
+    copo.y += copo.vy * velocidad * dt
     if (copo.x < -20) copo.x += this.ancho + 40
     else if (copo.x > this.ancho + 20) copo.x -= this.ancho + 40
-    if (vertical <= 0) return false
     const columna = Math.max(0, Math.min(this.suelo.length - 1, Math.floor(copo.x / COLUMNA)))
     const piso = conSuelo && this.opciones.suelo ? this.alto - this.suelo[columna] : this.alto + copo.r * 3
-    if (copo.y + copo.r < piso) return false
+    if (copo.y + copo.r < piso) return
     if (conSuelo && this.opciones.suelo) this.depositar(columna, copo.r)
-    if (copo.temporal) {
-      copo.y = -1e9
-      return true
-    }
     Object.assign(copo, conSuelo ? this.nuevoCopo(true) : this.nuevoCopoFrente(true))
-    return false
   }
 
   private pintar(ctx: CanvasRenderingContext2D, copo: Copo, imagen: HTMLCanvasElement, escala: number): void {

@@ -35,7 +35,7 @@ const previa = porId<HTMLIFrameElement>('previa')
 const lista = porId('nombres')
 for (const nombre of NOMBRES_SUGERIDOS) lista.append(new Option(nombre))
 
-const caja = new CajaDeMusica(CANCION_INICIAL, false)
+const caja = new CajaDeMusica(CANCION_INICIAL)
 const canciones = porId('canciones')
 for (const villancico of VILLANCICOS) {
   const fila = document.createElement('div')

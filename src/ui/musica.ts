@@ -43,15 +43,12 @@ function impulso(ctx: AudioContext, segundos: number): AudioBuffer {
   return buffer
 }
 
-const CLAVE_SILENCIO = 'navidad.silencio'
-
 /**
  * Caja de música hecha con Web Audio: no descarga archivos y no tiene derechos de autor.
  * Los navegadores solo dejan sonar audio después de un toque: llama a `iniciar()` dentro de uno.
  */
 export class CajaDeMusica {
   private ctx: AudioContext | null = null
-  private maestro: GainNode | null = null
   private mezcla: GainNode | null = null
   private pista: GainNode | null = null
   private ruido: AudioBuffer | null = null
@@ -62,36 +59,15 @@ export class CajaDeMusica {
   private origen = 0
   private segundosPorPulso = 0.5
   private actual: Villancico
-  private silencio: boolean
   private tocando = false
 
-  constructor(idCancion: string, private recordarSilencio = true) {
+  constructor(idCancion: string) {
     this.actual = buscarVillancico(idCancion) ?? VILLANCICOS[0]
-    let guardado = false
-    try {
-      guardado = recordarSilencio && localStorage.getItem(CLAVE_SILENCIO) === '1'
-    } catch {
-      /* sin almacenamiento */
-    }
-    this.silencio = guardado
-  }
-
-  get silenciada(): boolean {
-    return this.silencio
-  }
-
-  get cancion(): Villancico {
-    return this.actual
-  }
-
-  get sonando(): boolean {
-    return this.tocando && !this.silencio
   }
 
   /** Empieza el villancico. Debe llamarse dentro del toque del usuario. */
   iniciar(): void {
-    const ctx = this.contexto()
-    if (!this.silencio) void ctx.resume()
+    void this.contexto().resume()
     if (!this.tocando) this.empezarCancion()
   }
 
@@ -103,41 +79,14 @@ export class CajaDeMusica {
     this.soltarPista()
   }
 
-  /** Cambia a la canción indicada o a la siguiente de la lista. */
-  cambiar(id?: string): Villancico {
-    const siguiente = id
-      ? buscarVillancico(id)
-      : VILLANCICOS[(VILLANCICOS.indexOf(this.actual) + 1) % VILLANCICOS.length]
+  /** Cambia de villancico (si ya está sonando, empieza el nuevo). */
+  cambiar(id: string): void {
+    const siguiente = buscarVillancico(id)
     if (siguiente) this.actual = siguiente
     if (this.ctx && this.tocando) {
       this.soltarPista()
       this.empezarCancion()
     }
-    return this.actual
-  }
-
-  /** Silencia o vuelve a sonar todo. Devuelve si quedó en silencio. */
-  alternarSilencio(silenciar = !this.silencio): boolean {
-    this.silencio = silenciar
-    try {
-      if (this.recordarSilencio) localStorage.setItem(CLAVE_SILENCIO, silenciar ? '1' : '0')
-    } catch {
-      /* sin almacenamiento */
-    }
-    const ctx = this.ctx
-    if (!ctx || !this.maestro) return silenciar
-    const ahora = ctx.currentTime
-    this.maestro.gain.cancelScheduledValues(ahora)
-    this.maestro.gain.setValueAtTime(this.maestro.gain.value, ahora)
-    this.maestro.gain.linearRampToValueAtTime(silenciar ? 0 : 0.8, ahora + 0.3)
-    if (silenciar) {
-      // Con el contexto suspendido el reloj se detiene: al volver, la canción sigue donde iba.
-      setTimeout(() => this.silencio && void ctx.suspend(), 350)
-    } else {
-      void ctx.resume()
-      if (!this.tocando) this.empezarCancion()
-    }
-    return silenciar
   }
 
   /** Campanita afinada con el villancico que suena (para los adornos del árbol). */
@@ -182,7 +131,7 @@ export class CajaDeMusica {
   }
 
   private listo(): AudioContext | null {
-    return this.ctx && this.ctx.state === 'running' && !this.silencio ? this.ctx : null
+    return this.ctx && this.ctx.state === 'running' ? this.ctx : null
   }
 
   private contexto(): AudioContext {
@@ -198,20 +147,20 @@ export class CajaDeMusica {
     const ctx = new Contexto()
     const compresor = ctx.createDynamicsCompressor()
     compresor.connect(ctx.destination)
-    this.maestro = ctx.createGain()
-    this.maestro.gain.value = this.silencio ? 0 : 0.8
-    this.maestro.connect(compresor)
+    const maestro = ctx.createGain()
+    maestro.gain.value = 0.8
+    maestro.connect(compresor)
     const reverb = ctx.createConvolver()
     reverb.buffer = impulso(ctx, 2.4)
     const humedo = ctx.createGain()
     humedo.gain.value = 0.3
-    reverb.connect(humedo).connect(this.maestro)
+    reverb.connect(humedo).connect(maestro)
     this.mezcla = ctx.createGain()
-    this.mezcla.connect(this.maestro)
+    this.mezcla.connect(maestro)
     this.mezcla.connect(reverb)
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) void ctx.suspend()
-      else if (!this.silencio) void ctx.resume()
+      else if (this.tocando) void ctx.resume()
     })
     this.ctx = ctx
     return ctx

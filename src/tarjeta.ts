@@ -9,7 +9,7 @@ import { pintarEstrellas, avisar, coloresDelTema, porId } from './ui/comun'
 import { Cuenta } from './ui/cuenta'
 import { Efectos } from './ui/efectos'
 import { escribir, type Escritura } from './ui/escritura'
-import { escucharMovimiento, necesitaPermiso, pedirPermisoMovimiento } from './ui/movimiento'
+import { escucharInclinacion } from './ui/movimiento'
 import { CajaDeMusica } from './ui/musica'
 import { Nieve } from './ui/nieve'
 
@@ -44,7 +44,6 @@ const saludoEl = porId('saludo')
 const mensajeEl = porId('mensaje')
 const regalo = porId<HTMLButtonElement>('regalo')
 const nota = porId<HTMLDialogElement>('nota')
-const botonMusica = porId<HTMLButtonElement>('btn-musica')
 const responder = porId<HTMLAnchorElement>('btn-responder')
 const cuenta = new Cuenta(porId('cuenta'), porId('cuenta-final'))
 let fase: Fase = faseDe(new Date())
@@ -116,15 +115,17 @@ function mostrarTarjeta(): void {
     instantaneo: previa || reducido,
     alTerminar: () => porId('firma').classList.add('lista'),
   })
-  if (fase.tipo === 'anio-nuevo' && !previa) window.setTimeout(() => efectos.fuegos(reducido ? 5 : 10), 900)
+  // Si hay sorpresa, el regalo se menea cada pocos segundos para que se note que se puede abrir.
+  if (datos.sorpresa) regalo.classList.add('llama')
+  // Unos segundos de fuegos artificiales al abrir (más largos en Año Nuevo).
+  if (!previa) window.setTimeout(() => efectos.fuegos(reducido ? 2 : fase.tipo === 'anio-nuevo' ? 8 : 4), 300)
 }
 
 function abrirSobre(): void {
   if (sobre.classList.contains('abierto')) return
   // Todo lo que necesita «un toque del usuario» va aquí, antes de cualquier espera.
   musica.iniciar()
-  actualizarBotonMusica()
-  if (!necesitaPermiso()) escucharMovimiento((v) => nieve.inclinar(v), () => agitar())
+  escucharInclinacion((v) => nieve.inclinar(v))
   sobre.classList.add('abierto')
   window.setTimeout(
     () => {
@@ -136,57 +137,13 @@ function abrirSobre(): void {
   window.setTimeout(() => portada.remove(), reducido ? 900 : 2300)
 }
 
-// --- Botones ---
-function actualizarBotonMusica(): void {
-  const silenciada = musica.silenciada
-  botonMusica.setAttribute('aria-pressed', String(!silenciada))
-  botonMusica.setAttribute('aria-label', silenciada ? 'Activar la música' : 'Silenciar la música')
-}
-
-function agitar(): void {
-  nieve.agitar()
-  musica.campanita(7)
-}
-
-let permisoPedido = false
-
 sobre.addEventListener('click', abrirSobre)
 mensajeEl.addEventListener('click', () => escritura?.saltar())
 
-botonMusica.addEventListener('click', () => {
-  musica.iniciar()
-  musica.alternarSilencio()
-  actualizarBotonMusica()
-})
-
-porId('btn-cancion').addEventListener('click', () => {
-  musica.iniciar()
-  if (musica.silenciada) musica.alternarSilencio(false)
-  const cancion = musica.cambiar()
-  actualizarBotonMusica()
-  avisar(`🎵 ${cancion.titulo}`)
-})
-
-porId('btn-agitar').addEventListener('click', () => {
-  agitar()
-  if (necesitaPermiso() && !permisoPedido) {
-    // En iPhone, el primer «Agitar» también pide permiso para usar el movimiento del teléfono.
-    permisoPedido = true
-    void pedirPermisoMovimiento().then((ok) => {
-      if (!ok) return
-      escucharMovimiento((v) => nieve.inclinar(v), () => agitar())
-      avisar('Ahora sacude el teléfono ❄️')
-    })
-  }
-})
-
-porId('btn-fuegos').addEventListener('click', () => {
-  musica.iniciar()
-  efectos.fuegos(reducido ? 3 : 6)
-})
-
 regalo.addEventListener('click', () => {
   if (regalo.classList.contains('abierto')) return
+  // Ya lo descubrieron: deja de menearse.
+  regalo.classList.remove('llama')
   regalo.classList.add('abierto')
   const caja = regalo.getBoundingClientRect()
   efectos.confeti(caja.left + caja.width / 2, caja.top + caja.height * 0.3, 120)
