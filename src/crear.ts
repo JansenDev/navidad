@@ -131,7 +131,7 @@ function opciones(): OpcionesLink {
 function sugerencias(): void {
   const { destinatario, nombre } = resolverDestinatario(para.value)
   mensaje.placeholder = destinatario?.mensaje ?? MENSAJE_GENERAL
-  sorpresa.placeholder = destinatario?.sorpresa ?? SORPRESAS[0]
+  sorpresa.placeholder = `Ej.: ${destinatario?.sorpresa ?? SORPRESAS[0]}`
   de.placeholder = nombre ? `Tu nombre (lo verá ${nombre})` : 'Tu nombre'
 }
 

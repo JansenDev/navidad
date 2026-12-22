@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { codificar, decodificar } from './codificar'
-import { buscarDestinatario, DESTINATARIOS, MENSAJE_GENERAL, SORPRESAS } from './destinatarios'
+import { buscarDestinatario, DESTINATARIOS, MENSAJE_GENERAL } from './destinatarios'
 import { construirLink, leerTarjeta, linkRespuesta, resolverDestinatario } from './tarjeta'
 import { normalizar } from './texto'
 
@@ -55,16 +55,21 @@ describe('leerTarjeta', () => {
     expect(t.para).toBe('Mamá')
     expect(t.de).toBe('Jhonatan')
     expect(t.mensaje).toBe(buscarDestinatario('mama')!.mensaje)
-    expect(t.sorpresa).toBe(buscarDestinatario('mama')!.sorpresa)
+    expect(t.sorpresa).toBe('')
     expect(t.tema).toBe('clasico')
     expect(t.cancion).toBe('jingle')
   })
 
-  it('sin parámetros usa el mensaje general y una sorpresa de la lista', () => {
-    const t = leerTarjeta('', () => 0.99)
+  it('sin parámetros usa el mensaje general y el regalo no trae sorpresa', () => {
+    const t = leerTarjeta('')
     expect(t.para).toBe('')
     expect(t.mensaje).toBe(MENSAJE_GENERAL)
-    expect(t.sorpresa).toBe(SORPRESAS[SORPRESAS.length - 1])
+    expect(t.sorpresa).toBe('')
+  })
+
+  it('si en el creador la sorpresa queda vacía, la tarjeta no inventa una', () => {
+    const link = construirLink(BASE, { para: 'Mamá', de: 'Jhonatan', mensaje: 'Te quiero', sorpresa: '  ', tema: 'clasico', cancion: 'jingle', telefono: '' })
+    expect(leerTarjeta(new URL(link).search).sorpresa).toBe('')
   })
 
   it('ignora temas y canciones que no existen', () => {

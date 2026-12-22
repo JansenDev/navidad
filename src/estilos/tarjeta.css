@@ -29,6 +29,8 @@ body {
 .portada.fuera {
   opacity: 0;
   visibility: hidden;
+  /* Mientras se desvanece ya no atrapa toques: la tarjeta de abajo se puede usar al instante. */
+  pointer-events: none;
 }
 
 .portada-pista {
@@ -472,6 +474,11 @@ body {
 
 .regalo.llama {
   animation: llamar 2.6s ease-in-out 1.2s infinite;
+}
+
+.regalo.adorno {
+  cursor: default;
+  pointer-events: none;
 }
 
 .regalo > span {

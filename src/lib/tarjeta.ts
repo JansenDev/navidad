@@ -1,5 +1,5 @@
 import { codificar, decodificar, LIMITE_MENSAJE, LIMITE_SORPRESA } from './codificar'
-import { buscarDestinatario, MENSAJE_GENERAL, SORPRESAS, type Destinatario } from './destinatarios'
+import { buscarDestinatario, MENSAJE_GENERAL, type Destinatario } from './destinatarios'
 import { capitalizar, limpiarLinea, limpiarParrafos, normalizar, soloDigitos } from './texto'
 import { buscarVillancico, CANCION_INICIAL } from './villancicos'
 
@@ -46,7 +46,7 @@ export function resolverDestinatario(texto: string): Resolucion {
   return { nombre: capitalizar(limpio) }
 }
 
-export function leerTarjeta(busqueda: string, azar: () => number = Math.random): DatosTarjeta {
+export function leerTarjeta(busqueda: string): DatosTarjeta {
   const parametros = new URLSearchParams(busqueda)
   const { destinatario, nombre } = resolverDestinatario(parametros.get('para') ?? '')
   const codigo = parametros.get('c')
@@ -60,11 +60,8 @@ export function leerTarjeta(busqueda: string, azar: () => number = Math.random):
       limpiarParrafos(parametros.get('mensaje'), LIMITE_MENSAJE) ||
       destinatario?.mensaje ||
       MENSAJE_GENERAL,
-    sorpresa:
-      secreto?.sorpresa ||
-      limpiarLinea(parametros.get('sorpresa'), LIMITE_SORPRESA) ||
-      destinatario?.sorpresa ||
-      SORPRESAS[Math.floor(azar() * SORPRESAS.length) % SORPRESAS.length],
+    // Solo la que se escribió: sin sorpresa, el regalo queda de adorno (no se rellena con una por defecto).
+    sorpresa: secreto?.sorpresa || limpiarLinea(parametros.get('sorpresa'), LIMITE_SORPRESA),
     foto: destinatario?.foto,
     tema: TEMAS.includes(tema as Tema) ? (tema as Tema) : 'clasico',
     cancion: buscarVillancico(parametros.get('cancion'))?.id ?? CANCION_INICIAL,

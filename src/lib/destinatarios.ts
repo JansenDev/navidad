@@ -6,7 +6,7 @@ export interface Destinatario {
   /** Formas de escribirlo en el link. Da igual mayúsculas y tildes: «mama», «MAMÁ» y «Mamá» son lo mismo. */
   alias: string[]
   mensaje: string
-  /** Lo que aparece al abrir el regalo. */
+  /** Idea de sorpresa que el creador muestra como ejemplo. No se usa sola: el regalo solo trae lo que se escribe. */
   sorpresa: string
   /** Si es true, siempre se muestra `nombre` (por ejemplo «mi amor» aunque el link diga «novia»). */
   nombreFijo?: boolean
@@ -202,7 +202,7 @@ export const DESTINATARIOS: Destinatario[] = [
 export const MENSAJE_GENERAL =
   'Que esta Navidad llegue llena de paz, alegría y momentos bonitos con las personas que más quieres. Gracias por ser parte de mi vida.\n\n¡Te deseo un año nuevo lleno de salud, amor y sueños cumplidos!'
 
-/** Sorpresas del regalo cuando el link no trae una. */
+/** Ideas de sorpresa para el ejemplo del creador (nunca se ponen solas en la tarjeta). */
 export const SORPRESAS = [
   'Vale por un abrazo de los que duran.',
   'Vale por un café y una buena conversación.',

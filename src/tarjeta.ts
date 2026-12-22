@@ -76,6 +76,13 @@ if (datos.de) {
   firma.hidden = false
 }
 porId('nota-texto').textContent = datos.sorpresa
+// Sin sorpresa escrita, el regalo es solo un adorno del árbol: no se menea ni se abre.
+const conSorpresa = Boolean(datos.sorpresa || datos.foto)
+if (!conSorpresa) {
+  regalo.classList.add('adorno')
+  regalo.tabIndex = -1
+  regalo.setAttribute('aria-hidden', 'true')
+}
 if (datos.foto) {
   const foto = porId<HTMLImageElement>('nota-foto')
   foto.src = `${import.meta.env.BASE_URL}fotos/${encodeURIComponent(datos.foto)}`
@@ -129,7 +136,7 @@ function mostrarTarjeta(): void {
     alTerminar: () => porId('firma').classList.add('lista'),
   })
   // Si hay sorpresa, el regalo se menea cada pocos segundos para que se note que se puede abrir.
-  if (datos.sorpresa) regalo.classList.add('llama')
+  if (conSorpresa) regalo.classList.add('llama')
 }
 
 function abrirSobre(): void {
@@ -153,7 +160,7 @@ sobre.addEventListener('click', abrirSobre)
 mensajeEl.addEventListener('click', () => escritura?.saltar())
 
 regalo.addEventListener('click', () => {
-  if (regalo.classList.contains('abierto')) return
+  if (!conSorpresa || regalo.classList.contains('abierto')) return
   // Ya lo descubrieron: deja de menearse.
   regalo.classList.remove('llama')
   regalo.classList.add('abierto')
