@@ -69,7 +69,10 @@
       </div>
     </main>
 
-    <a class="crear-enlace" id="crear-enlace" href="./crear.html" hidden>✨ Crea tu propia tarjeta</a>
+    <a class="crear-enlace" id="crear-enlace" href="./crear.html" aria-label="Crea tu propia tarjeta" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+      <span class="crear-texto">Crea tu propia tarjeta</span>
+    </a>
 
     <canvas class="capa-nieve frente" id="nieve-frente" aria-hidden="true"></canvas>
     <canvas class="capa-efectos" id="efectos" aria-hidden="true"></canvas>

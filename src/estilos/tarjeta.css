@@ -809,24 +809,88 @@ body {
 }
 
 .crear-enlace {
-  position: relative;
-  z-index: 2;
-  margin-top: 18px;
-  padding: 10px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 4;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  /* Oscuro y translúcido: se ve igual sobre el cielo que sobre la tarjeta clara. */
+  background: rgba(10, 18, 38, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
   color: #fff;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
-  animation: aparecer 0.8s ease 0.8s both;
+  white-space: nowrap;
+  animation: aparecer 0.8s ease 1.2s both;
+  transition: background 0.2s;
 }
 
-.crear-enlace:hover {
-  background: rgba(255, 255, 255, 0.24);
+.crear-enlace[hidden] {
+  display: none;
+}
+
+.crear-enlace svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* El texto solo aparece al pasar el mouse (o al llegar con el teclado); el botón crece hacia la izquierda. */
+.crear-texto {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-width 0.3s ease,
+    opacity 0.2s ease,
+    margin 0.3s ease;
+}
+
+.crear-enlace:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.crear-enlace:focus-visible .crear-texto {
+  max-width: 220px;
+  margin-right: 8px;
+  opacity: 1;
+}
+
+/* En el celular la tarjeta llena la pantalla: el icono se achica y se pega al borde para tapar menos. */
+@media (max-width: 600px) {
+  .crear-enlace {
+    top: max(6px, env(safe-area-inset-top));
+    right: max(6px, env(safe-area-inset-right));
+    height: 36px;
+    padding: 0 8px;
+  }
+}
+
+@media (hover: hover) {
+  .crear-enlace:hover {
+    background: rgba(10, 18, 38, 0.78);
+  }
+
+  .crear-enlace:hover .crear-texto {
+    max-width: 220px;
+    margin-right: 8px;
+    opacity: 1;
+  }
 }
 
 /* ---------- Sorpresa ---------- */
