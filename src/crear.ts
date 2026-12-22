@@ -1,21 +1,46 @@
 import '@fontsource/dancing-script/latin-700.css'
 import './estilos/base.css'
 import './estilos/crear.css'
+import { polyfillCountryFlagEmojis } from 'country-flag-emoji-polyfill'
+import fuenteBanderas from 'country-flag-emoji-polyfill/dist/TwemojiCountryFlags.woff2?url'
 import { encode } from 'uqr'
 import { LIMITE_MENSAJE } from './lib/codificar'
 import { MENSAJE_GENERAL, NOMBRES_SUGERIDOS, SORPRESAS } from './lib/destinatarios'
+import { unirTelefono } from './lib/paises'
 import { construirLink, resolverDestinatario, TEMAS, type OpcionesLink, type Tema } from './lib/tarjeta'
 import { CANCION_INICIAL, VILLANCICOS } from './lib/villancicos'
 import { avisar, pintarEstrellas, porId } from './ui/comun'
 import { CajaDeMusica } from './ui/musica'
 import { Nieve } from './ui/nieve'
+import { SelectorPais } from './ui/selectorPais'
 
 const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches
 new Nieve(porId<HTMLCanvasElement>('nieve-fondo'), null, { reducido: true, suelo: false })
 pintarEstrellas(porId('estrellas'), reducido ? 30 : 60)
 
+// Windows no trae banderas emoji: en ese caso se carga una fuente con banderas (solo ahí).
+polyfillCountryFlagEmojis('Twemoji Country Flags', fuenteBanderas)
+
 const BASE = new URL(import.meta.env.BASE_URL, location.origin).href
 const CLAVE = 'navidad.creador'
+
+/** Lo que se recuerda en este navegador para la próxima tarjeta. */
+interface Preferencias {
+  de?: string
+  pais?: string
+  numero?: string
+  /** Formato anterior: número completo con código. */
+  telefono?: string
+  tema?: string
+  cancion?: string
+}
+
+let guardado: Preferencias | null = null
+try {
+  guardado = JSON.parse(localStorage.getItem(CLAVE) ?? 'null') as Preferencias | null
+} catch {
+  /* datos viejos o rotos */
+}
 
 const formulario = porId<HTMLFormElement>('formulario')
 const para = porId<HTMLInputElement>('para')
@@ -30,6 +55,12 @@ const ver = porId<HTMLAnchorElement>('ver')
 const compartir = porId<HTMLButtonElement>('compartir')
 const lienzoQR = porId<HTMLCanvasElement>('qr')
 const previa = porId<HTMLIFrameElement>('previa')
+const ayudaTelefono = porId('telefono-ayuda')
+const textoAyudaTelefono = ayudaTelefono.textContent ?? ''
+const selectorPais = new SelectorPais(porId('pais'), guardado?.pais, () => {
+  actualizar()
+  telefono.focus()
+})
 
 // Nombres sugeridos y lista de villancicos.
 const lista = porId('nombres')
@@ -93,7 +124,7 @@ function opciones(): OpcionesLink {
     sorpresa: sorpresa.value,
     tema: TEMAS.includes(tema) ? tema : 'clasico',
     cancion: valorRadio('cancion') || CANCION_INICIAL,
-    telefono: telefono.value,
+    telefono: unirTelefono(selectorPais.pais.codigo, telefono.value),
   }
 }
 
@@ -137,6 +168,10 @@ function actualizar(): void {
   whatsapp.href = `https://wa.me/?text=${encodeURIComponent(textoParaEnviar(link))}`
   contador.textContent = mensaje.value ? `${Array.from(mensaje.value).length}/${LIMITE_MENSAJE}` : ''
   dibujarQR(link)
+  telefono.placeholder = selectorPais.pais.iso === 'PE' ? '987 654 321' : 'Número de celular'
+  const codigo = selectorPais.pais.codigo
+  const conCodigo = telefono.value.trim().startsWith('+') ? `+${datos.telefono}` : `+${codigo} ${datos.telefono.slice(codigo.length)}`
+  ayudaTelefono.textContent = datos.telefono ? `Te responderán por WhatsApp al ${conCodigo}.` : textoAyudaTelefono
   clearTimeout(relojPrevia)
   relojPrevia = window.setTimeout(() => {
     const url = new URL(link)
@@ -144,25 +179,21 @@ function actualizar(): void {
     previa.src = url.href
   }, 600)
   try {
-    localStorage.setItem(CLAVE, JSON.stringify({ de: datos.de, telefono: datos.telefono, tema: datos.tema, cancion: datos.cancion }))
+    const preferencias: Preferencias = { de: datos.de, pais: selectorPais.pais.iso, numero: telefono.value, tema: datos.tema, cancion: datos.cancion }
+    localStorage.setItem(CLAVE, JSON.stringify(preferencias))
   } catch {
     /* sin almacenamiento */
   }
 }
 
-// Recuerda tu nombre, teléfono y gustos para la próxima tarjeta.
-try {
-  const guardado = JSON.parse(localStorage.getItem(CLAVE) ?? 'null') as Partial<OpcionesLink> | null
-  if (guardado) {
-    de.value = guardado.de ?? ''
-    telefono.value = guardado.telefono ?? ''
-    for (const [nombre, valor] of [['tema', guardado.tema], ['cancion', guardado.cancion]] as const) {
-      const radio = valor ? formulario.querySelector<HTMLInputElement>(`input[name="${nombre}"][value="${valor}"]`) : null
-      if (radio) radio.checked = true
-    }
+// Recuerda tu nombre, país, teléfono y gustos para la próxima tarjeta.
+if (guardado) {
+  de.value = guardado.de ?? ''
+  telefono.value = guardado.numero ?? (guardado.telefono ? `+${guardado.telefono}` : '')
+  for (const [nombre, valor] of [['tema', guardado.tema], ['cancion', guardado.cancion]] as const) {
+    const radio = valor ? formulario.querySelector<HTMLInputElement>(`input[name="${nombre}"][value="${CSS.escape(valor)}"]`) : null
+    if (radio) radio.checked = true
   }
-} catch {
-  /* datos viejos o rotos */
 }
 
 // Si llegan con ?para=… (por ejemplo desde una tarjeta), el nombre ya viene escrito.

@@ -23,6 +23,8 @@ if (previa) document.documentElement.classList.add('previa')
 
 const musica = new CajaDeMusica(datos.cancion)
 const nieve = new Nieve(porId<HTMLCanvasElement>('nieve-fondo'), porId<HTMLCanvasElement>('nieve-frente'), { reducido, suelo: true })
+// Dos capas: los fuegos van en el cielo, detrás de la tarjeta; el confeti va delante.
+const fuegos = new Efectos(porId<HTMLCanvasElement>('fuegos'), musica, reducido)
 const efectos = new Efectos(porId<HTMLCanvasElement>('efectos'), musica, reducido)
 efectos.usarColores(coloresDelTema())
 pintarEstrellas(porId('estrellas'), reducido ? 40 : 80)
@@ -44,6 +46,16 @@ const saludoEl = porId('saludo')
 const mensajeEl = porId('mensaje')
 const regalo = porId<HTMLButtonElement>('regalo')
 const nota = porId<HTMLDialogElement>('nota')
+const cartaSobre = sobre.querySelector<HTMLElement>('.sobre-carta')!
+// Los estallidos buscan cielo libre: alrededor del sobre (y de la carta que sube) o de la tarjeta.
+fuegos.evitar = () => {
+  if (!tarjeta.hidden) return tarjeta.getBoundingClientRect()
+  if (!portada.isConnected) return null
+  const a = sobre.getBoundingClientRect()
+  const b = cartaSobre.getBoundingClientRect()
+  const arriba = Math.min(a.top, b.top - b.height * 0.6)
+  return new DOMRect(a.left, arriba, a.width, a.bottom - arriba)
+}
 const responder = porId<HTMLAnchorElement>('btn-responder')
 const cuenta = new Cuenta(porId('cuenta'), porId('cuenta-final'))
 let fase: Fase = faseDe(new Date())
@@ -86,7 +98,8 @@ function celebrar(nueva: Fase): void {
     musica.fanfarria()
     avisar('¡Llegó la Navidad! 🎄')
   } else if (nueva.tipo === 'anio-nuevo') {
-    efectos.fuegos(reducido ? 6 : 20)
+    fuegos.fuegos(reducido ? 6 : 20)
+    efectos.confeti(undefined, undefined, 220)
     avisar(`¡Feliz ${nueva.anio}! 🎆`)
   }
 }
@@ -117,8 +130,6 @@ function mostrarTarjeta(): void {
   })
   // Si hay sorpresa, el regalo se menea cada pocos segundos para que se note que se puede abrir.
   if (datos.sorpresa) regalo.classList.add('llama')
-  // Unos segundos de fuegos artificiales al abrir (más largos en Año Nuevo).
-  if (!previa) window.setTimeout(() => efectos.fuegos(reducido ? 2 : fase.tipo === 'anio-nuevo' ? 8 : 4), 300)
 }
 
 function abrirSobre(): void {
@@ -127,14 +138,15 @@ function abrirSobre(): void {
   musica.iniciar()
   escucharInclinacion((v) => nieve.inclinar(v))
   sobre.classList.add('abierto')
-  window.setTimeout(
-    () => {
-      portada.classList.add('fuera')
-      mostrarTarjeta()
-    },
-    reducido ? 300 : 1500,
-  )
-  window.setTimeout(() => portada.remove(), reducido ? 900 : 2300)
+  // Fuegos en el cielo mientras sale la carta; siguen un rato detrás de la tarjeta (más en Año Nuevo).
+  window.setTimeout(() => fuegos.fuegos(reducido ? 2 : fase.tipo === 'anio-nuevo' ? 9 : 5), 200)
+  // La tarjeta aparece después de los primeros estallidos, para que se vean también en el celular.
+  const espera = reducido ? 300 : 2900
+  window.setTimeout(() => {
+    portada.classList.add('fuera')
+    mostrarTarjeta()
+  }, espera)
+  window.setTimeout(() => portada.remove(), espera + 800)
 }
 
 sobre.addEventListener('click', abrirSobre)

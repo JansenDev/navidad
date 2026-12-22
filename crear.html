@@ -68,11 +68,23 @@
           <div class="canciones" id="canciones"></div>
         </fieldset>
 
-        <label class="campo">
-          <span>Tu WhatsApp <small>(opcional)</small></span>
-          <input id="telefono" name="telefono" type="tel" inputmode="tel" maxlength="20" placeholder="Con código de país, ej. 51 987 654 321" />
-          <small class="ayuda">Así el botón «Responder» de la tarjeta te escribe directo a ti.</small>
-        </label>
+        <div class="campo">
+          <span class="etiqueta">
+            <label for="telefono">Tu WhatsApp <small>(opcional)</small></label>
+            <span class="tip">
+              <button type="button" class="tip-boton" aria-label="Ayuda sobre el número" aria-describedby="tip-telefono">?</button>
+              <span class="tip-texto" role="tooltip" id="tip-telefono">
+                Elige tu país para agregar el código (Perú es +51) y escribe tu número sin el 0 inicial.
+                Si pegas un número que empieza con «+», se usa tal cual.
+              </span>
+            </span>
+          </span>
+          <div class="telefono">
+            <div class="pais" id="pais"></div>
+            <input id="telefono" name="telefono" type="tel" inputmode="tel" maxlength="24" autocomplete="tel-national" placeholder="987 654 321" />
+          </div>
+          <small class="ayuda" id="telefono-ayuda">Elige tu país: el código se agrega solo. Así el botón «Responder» de la tarjeta te escribe directo a ti.</small>
+        </div>
       </form>
 
       <section class="panel resultado" aria-labelledby="titulo-resultado">

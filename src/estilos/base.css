@@ -301,6 +301,7 @@ button {
 
 /* ---------- Capas de nieve y efectos ---------- */
 .capa-nieve,
+.capa-fuegos,
 .capa-efectos {
   position: fixed;
   inset: 0;
@@ -309,6 +310,8 @@ button {
   pointer-events: none;
 }
 
+/* Fuegos en el cielo, detrás de la nieve y de la tarjeta; el confeti va delante (capa-efectos). */
+.capa-fuegos,
 .capa-nieve {
   z-index: 1;
 }

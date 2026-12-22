@@ -223,6 +223,200 @@ textarea:focus {
   color: var(--acento);
 }
 
+/* ---------- WhatsApp: país + número ---------- */
+.etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tip {
+  position: relative;
+  display: inline-flex;
+}
+
+.tip-boton {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--acento);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tip-texto {
+  position: absolute;
+  left: -14px;
+  bottom: calc(100% + 10px);
+  z-index: 20;
+  width: max-content;
+  max-width: min(290px, 78vw);
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #1d1a2b;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    visibility 0.18s;
+  pointer-events: none;
+}
+
+.tip-texto::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 18px;
+  border: 6px solid transparent;
+  border-top-color: #1d1a2b;
+}
+
+/* Se ve al pasar el mouse, al tocar el «?» y mientras escribes el número. */
+.tip:hover .tip-texto,
+.tip:focus-within .tip-texto,
+.campo:has(#telefono:focus) .tip-texto {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.telefono {
+  display: flex;
+  gap: 8px;
+}
+
+.telefono > input {
+  flex: 1;
+  min-width: 0;
+}
+
+.pais {
+  position: relative;
+  flex: none;
+}
+
+.pais-boton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 46px;
+  padding: 0 10px 0 12px;
+  border: 1.5px solid rgba(43, 33, 27, 0.16);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pais-boton svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+}
+
+.pais-boton[aria-expanded='true'] {
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(179, 32, 42, 0.15);
+}
+
+.bandera {
+  font-family: 'Twemoji Country Flags', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.pais-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  width: min(320px, calc(100vw - 48px));
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(43, 33, 27, 0.08);
+}
+
+.pais-panel .pais-buscar {
+  margin-bottom: 6px;
+  padding: 9px 11px;
+  font-size: 0.95rem;
+}
+
+.pais-lista {
+  max-height: 264px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.pais-lista li[data-iso] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.pais-lista li[data-iso]:hover {
+  background: rgba(43, 33, 27, 0.05);
+}
+
+.pais-lista li.activo {
+  background: rgba(179, 32, 42, 0.09);
+}
+
+.pais-lista li[aria-selected='true'] {
+  font-weight: 700;
+}
+
+.pais-nombre {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pais-lista .pais-codigo {
+  color: var(--tinta-suave);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pais-vacio {
+  padding: 12px;
+  color: var(--tinta-suave);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 /* ---------- Resultado ---------- */
 .resultado h2,
 .resultado h3 {

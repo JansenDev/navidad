@@ -36,7 +36,8 @@ interface Confeti {
 
 type Particula = Chispa | Cohete | Confeti
 
-const GRAVEDAD_COHETE = 380
+// Alta para que suban rápido: los primeros estallidos se ven mientras se abre el sobre.
+const GRAVEDAD_COHETE = 620
 const COLORES_FUEGOS = ['#ffd45c', '#ff5c5c', '#5cc8ff', '#7dff9a', '#ff7ae0', '#ffffff', '#ffa94d', '#b58cff']
 
 export interface Sonidos {
@@ -54,9 +55,8 @@ export class Efectos {
   private ultimo = 0
   private fuegosHasta = 0
   private proximoCohete = 0
-  /** Durante los fuegos la pantalla se oscurece un poco, como de noche, para que luzcan encima de la tarjeta. */
-  private oscuridad = 0
-  private hayFuegos = false
+  /** Zona que tapa la tarjeta: los cohetes intentan estallar fuera de ella para que se vean. */
+  evitar: (() => DOMRect | null) | null = null
   private coloresConfeti = ['#d62839', '#f2b705', '#2e86de', '#2fa063', '#ffffff']
 
   constructor(
@@ -114,12 +114,21 @@ export class Efectos {
   }
 
   private cohete(): void {
-    const altura = this.alto * (0.55 + Math.random() * 0.3)
+    const zona = this.evitar?.() ?? null
+    let x = 0
+    let altura = 0
+    for (let intento = 0; intento < 16; intento++) {
+      x = this.ancho * (0.08 + Math.random() * 0.84)
+      altura = this.alto * ((zona ? 0.3 : 0.5) + Math.random() * (zona ? 0.62 : 0.38))
+      const y = this.alto - altura
+      const tapado = zona && zona.width > 0 && x > zona.left - 30 && x < zona.right + 30 && y > zona.top - 30 && y < zona.bottom + 30
+      if (!tapado) break
+    }
     this.particulas.push({
       tipo: 'cohete',
-      x: this.ancho * (0.12 + Math.random() * 0.76),
+      x,
       y: this.alto + 10,
-      vx: (Math.random() - 0.5) * 60,
+      vx: (Math.random() - 0.5) * 40,
       vy: -Math.sqrt(2 * GRAVEDAD_COHETE * altura),
       color: COLORES_FUEGOS[Math.floor(Math.random() * COLORES_FUEGOS.length)],
     })
@@ -168,14 +177,6 @@ export class Efectos {
     const ctx = this.ctx
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
     ctx.clearRect(0, 0, this.ancho, this.alto)
-    const objetivo = ahora < this.fuegosHasta || this.hayFuegos ? 1 : 0
-    this.oscuridad += (objetivo - this.oscuridad) * Math.min(1, dt * (objetivo ? 2.5 : 1.2))
-    if (this.oscuridad > 0.01) {
-      ctx.globalCompositeOperation = 'source-over'
-      ctx.globalAlpha = 1
-      ctx.fillStyle = `rgba(3, 8, 24, ${(0.62 * this.oscuridad).toFixed(3)})`
-      ctx.fillRect(0, 0, this.ancho, this.alto)
-    }
     const vivas: Particula[] = []
     for (const p of this.particulas) {
       if (p.tipo === 'cohete') {
@@ -241,11 +242,9 @@ export class Efectos {
     ctx.globalCompositeOperation = 'source-over'
     ctx.globalAlpha = 1
     this.particulas = vivas
-    this.hayFuegos = vivas.some((p) => p.tipo !== 'confeti')
-    if (vivas.length || ahora < this.fuegosHasta || this.oscuridad > 0.01) requestAnimationFrame(this.cuadro)
+    if (vivas.length || ahora < this.fuegosHasta) requestAnimationFrame(this.cuadro)
     else {
       this.corriendo = false
-      this.oscuridad = 0
       ctx.clearRect(0, 0, this.ancho, this.alto)
     }
   }
