@@ -7,7 +7,7 @@ import { encode } from 'uqr'
 import { LIMITE_MENSAJE } from './lib/codificar'
 import { MENSAJE_GENERAL, NOMBRES_SUGERIDOS, SORPRESAS } from './lib/destinatarios'
 import { unirTelefono } from './lib/paises'
-import { construirLink, resolverDestinatario, TEMAS, type OpcionesLink, type Tema } from './lib/tarjeta'
+import { construirLink, linkWhatsApp, resolverDestinatario, TEMAS, type OpcionesLink, type Tema } from './lib/tarjeta'
 import { CANCION_INICIAL, VILLANCICOS } from './lib/villancicos'
 import { avisar, pintarEstrellas, porId } from './ui/comun'
 import { CajaDeMusica } from './ui/musica'
@@ -161,7 +161,7 @@ function actualizar(): void {
   campoLink.value = link
   ver.href = link
   // Solo el link, sin texto delante: un «ábrela aquí» en WhatsApp parece un mensaje sospechoso.
-  whatsapp.href = `https://wa.me/?text=${encodeURIComponent(link)}`
+  whatsapp.href = linkWhatsApp(link)
   contador.textContent = mensaje.value ? `${Array.from(mensaje.value).length}/${LIMITE_MENSAJE}` : ''
   dibujarQR(link)
   telefono.placeholder = selectorPais.pais.iso === 'PE' ? '987 654 321' : 'Número de celular'

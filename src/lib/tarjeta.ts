@@ -98,8 +98,17 @@ export function construirLink(base: string, opciones: OpcionesLink): string {
   return consulta ? `${base}?${consulta}` : base
 }
 
+/**
+ * Link de WhatsApp con un texto ya escrito (y un número, si se conoce).
+ * Usa api.whatsapp.com y no wa.me: la redirección de wa.me cambia los emojis por «�».
+ */
+export function linkWhatsApp(texto: string, telefono = ''): string {
+  const numero = soloDigitos(telefono)
+  return `https://api.whatsapp.com/send?${numero ? `phone=${numero}&` : ''}text=${encodeURIComponent(texto)}`
+}
+
 /** Link de WhatsApp para contestar la tarjeta (al número de quien la envió, si lo dejó). */
 export function linkRespuesta(datos: Pick<DatosTarjeta, 'de' | 'telefono'>, deseo: string): string {
   const texto = datos.de ? `¡Gracias por la tarjeta, ${datos.de}! 🎄 ${deseo}` : `¡Gracias por la tarjeta! 🎄 ${deseo}`
-  return `https://wa.me/${datos.telefono}?text=${encodeURIComponent(texto)}`
+  return linkWhatsApp(texto, datos.telefono)
 }

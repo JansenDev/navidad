@@ -134,8 +134,16 @@ describe('codificar', () => {
 describe('linkRespuesta', () => {
   it('va al número de quien envía si lo dejó', () => {
     expect(linkRespuesta({ de: 'Ana', telefono: '519' }, '¡Feliz Navidad!')).toBe(
-      `https://wa.me/519?text=${encodeURIComponent('¡Gracias por la tarjeta, Ana! 🎄 ¡Feliz Navidad!')}`,
+      `https://api.whatsapp.com/send?phone=519&text=${encodeURIComponent('¡Gracias por la tarjeta, Ana! 🎄 ¡Feliz Navidad!')}`,
     )
-    expect(linkRespuesta({ de: '', telefono: '' }, 'X').startsWith('https://wa.me/?text=')).toBe(true)
+    expect(linkRespuesta({ de: '', telefono: '' }, 'X')).toBe(
+      `https://api.whatsapp.com/send?text=${encodeURIComponent('¡Gracias por la tarjeta! 🎄 X')}`,
+    )
+  })
+
+  it('no usa wa.me, que rompe los emojis al redirigir', () => {
+    const link = linkRespuesta({ de: 'Ana', telefono: '519' }, '🎄')
+    expect(link).not.toContain('wa.me')
+    expect(decodeURIComponent(new URL(link).searchParams.get('text')!)).toContain('🎄')
   })
 })
