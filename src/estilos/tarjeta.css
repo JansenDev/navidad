@@ -19,8 +19,8 @@ body {
   gap: 34px;
   padding: 120px 20px 40px;
   transition:
-    opacity 0.8s ease,
-    visibility 0.8s;
+    opacity 0.6s ease,
+    visibility 0.6s;
 }
 
 .portada.fuera {

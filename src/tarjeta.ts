@@ -148,12 +148,13 @@ function abrirSobre(): void {
   // Fuegos en el cielo mientras sale la carta; siguen un rato detrás de la tarjeta (más en Año Nuevo).
   window.setTimeout(() => fuegos.fuegos(reducido ? 2 : fase.tipo === 'anio-nuevo' ? 9 : 5), 200)
   // La tarjeta aparece después de los primeros estallidos, para que se vean también en el celular.
-  const espera = reducido ? 300 : 2900
-  window.setTimeout(() => {
-    portada.classList.add('fuera')
-    mostrarTarjeta()
-  }, espera)
-  window.setTimeout(() => portada.remove(), espera + 800)
+  // Primero aparece debajo del sobre y, ya completa, el sobre se desvanece encima: si los dos se
+  // desvanecieran a la vez, por un momento se vería el cielo azul a través de la hoja blanca.
+  const espera = reducido ? 300 : 2700
+  const relevo = reducido ? 150 : 550
+  window.setTimeout(mostrarTarjeta, espera)
+  window.setTimeout(() => portada.classList.add('fuera'), espera + relevo)
+  window.setTimeout(() => portada.remove(), espera + relevo + 700)
 }
 
 sobre.addEventListener('click', abrirSobre)
