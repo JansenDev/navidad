@@ -215,8 +215,16 @@ body {
   stroke-linejoin: round;
 }
 
+/* Con teclado, el sobre muestra un marco redondeado para saber que está elegido… */
+.sobre:focus-visible {
+  outline-offset: 10px;
+  border-radius: 14px;
+}
+
 .sobre.abierto {
   animation-play-state: paused;
+  /* …pero una vez abierto ya no hace falta: el marco quedaba como un rectángulo raro alrededor. */
+  outline: none;
 }
 
 .sobre.abierto .sobre-sello {
