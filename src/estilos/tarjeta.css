@@ -130,6 +130,9 @@ body {
   border-radius: 12px;
   background: var(--sobre-2);
   clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  /* Capa propia: sin esto, Chrome pierde el recorte en V mientras la carta sube y el frente
+     del sobre tapa la hoja como un rectángulo hasta que termina la animación. */
+  will-change: transform;
 }
 
 .sobre-bolsillo::before {
